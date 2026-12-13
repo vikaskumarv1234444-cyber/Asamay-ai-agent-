@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>ASAMAY AI Agent</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#0b1220;color:#f8fafc;min-height:100vh;display:flex;justify-content:center;padding:18px}
+    main{width:100%;max-width:720px;display:flex;flex-direction:column;min-height:calc(100vh - 36px)}
+    header{padding:18px 4px;border-bottom:1px solid #263247}h1{font-size:25px;margin:0 0 5px}header p{margin:0;color:#a8b5c9}
+    #messages{flex:1;padding:18px 0;display:flex;flex-direction:column;gap:12px}
+    .bubble{padding:13px 15px;border-radius:15px;max-width:90%;white-space:pre-wrap;line-height:1.5}
+    .ai{background:#1c2a40;align-self:flex-start}.user{background:#176b55;align-self:flex-end}
+    form{display:flex;gap:8px;padding-top:12px;border-top:1px solid #263247}
+    textarea{flex:1;resize:vertical;min-height:52px;max-height:140px;border:1px solid #394860;border-radius:12px;background:#111c2e;color:white;padding:13px;font:inherit}
+    button{border:0;border-radius:12px;padding:0 18px;background:#36b37e;color:#07140f;font-weight:700;font-size:15px}
+    button:disabled{opacity:.5}small{color:#8fa0b8;padding:10px 2px}
+  </style>
+</head>
+<body><main>
+  <header><h1>ASAMAY AI Agent</h1><p>आपका AI सहायक — हिंदी में पूछें</p></header>
+  <section id="messages" aria-live="polite"><div class="bubble ai">नमस्ते! मैं ASAMAY AI हूँ। आप मुझसे क्या जानना चाहते हैं?</div></section>
+  <form id="chat"><textarea id="message" placeholder="अपना सवाल लिखें..." required maxlength="4000"></textarea><button id="send" type="submit">भेजें</button></form>
+  <small>सुरक्षित चैट • API key सर्वर पर सुरक्षित रखी जाती है</small>
+</main>
+<script>
+const form=document.getElementById("chat"),input=document.getElementById("message"),send=document.getElementById("send"),messages=document.getElementById("messages");
+function add(text,kind){const el=document.createElement("div");el.className="bubble "+kind;el.textContent=text;messages.appendChild(el);el.scrollIntoView({behavior:"smooth",block:"end"});}
+form.addEventListener("submit",async e=>{e.preventDefault();const message=input.value.trim();if(!message)return;add(message,"user");input.value="";send.disabled=true;send.textContent="रुकें...";
+try{const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message})});const data=await response.json();if(!response.ok)throw new Error(data.error||"कुछ गड़बड़ हुई।");add(data.reply,"ai");}
+catch(err){add(err.message,"ai");}finally{send.disabled=false;send.textContent="भेजें";input.focus();}});
+</script></body></html>
