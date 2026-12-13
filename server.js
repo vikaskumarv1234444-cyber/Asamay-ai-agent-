@@ -10,7 +10,13 @@ app.use(express.json({ limit: "20kb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
 app.get("/api/health", (_req, res) => {
-  res.json({ ok: true, name: "ASAMAY AI Agent", status: "running" });
+  // Report only whether the secret exists; never expose its value.
+  res.json({
+    ok: true,
+    name: "ASAMAY AI Agent",
+    status: "running",
+    openRouterConfigured: Boolean(process.env.OPENROUTER_API_KEY)
+  });
 });
 
 app.post("/api/chat", async (req, res) => {
