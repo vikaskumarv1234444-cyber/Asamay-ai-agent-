@@ -11,8 +11,16 @@
 <div class="panel"><div class="sectionhead"><h2>आपका लाइव स्टोर प्रीव्यू</h2><span class="pill" style="background:#eaf7f0;color:#087a4b">PREVIEW</span></div><div class="storehead"><h3 id="previewShop">आपकी दुकान</h3><div id="previewAbout" class="hint">आपकी दुकान का परिचय यहां दिखेगा।</div></div><div id="productList" class="products"><div class="hint">अभी कोई प्रोडक्ट नहीं। बाईं ओर से जोड़ें।</div></div><div class="storefoot">Powered by SellKaro AI · Demo Store</div><div class="section"><div class="stat"><span>कुल प्रोडक्ट</span><strong id="count">0</strong></div><div class="stat"><span>स्टोर स्थिति</span><strong id="status">Draft</strong></div></div><button class="primary" style="width:100%" onclick="shareStore()">स्टोर WhatsApp पर शेयर करें</button><p class="hint">ऑर्डर बटन WhatsApp चैट खोलेगा। पहले अपना सही WhatsApp नंबर भरें।</p></div>
 </section>
 <section class="section panel"><h2>तीन आसान स्टेप</h2><div class="grid"><div><b>1. स्टोर बनाएं</b><p class="hint">दुकान और WhatsApp नंबर भरें।</p></div><div><b>2. प्रोडक्ट जोड़ें</b><p class="hint">नाम, कीमत और विवरण डालें।</p></div><div><b>3. लिंक शेयर करें</b><p class="hint">WhatsApp पर ग्राहक तक पहुंचें।</p></div><div><b>4. ऑर्डर लें</b><p class="hint">ग्राहक सीधे आपसे बात करेगा।</p></div></div></section>
-<div class="footer">SellKaro AI · Early prototype · अभी वास्तविक भुगतान, लॉगिन और public store hosting सक्रिय नहीं हैं।</div></main><div id="toast" class="toast"></div>
+<div class="footer">SellKaro AI · Supabase client configuration added · लॉगिन, cloud save और public store publishing अभी अगले development step में हैं।</div></main><div id="toast" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase-config.js"></script>
 <script>
+let supabaseClient=null;
+try {
+  if (window.supabase && window.SELLKARO_SUPABASE_URL && window.SELLKARO_SUPABASE_PUBLISHABLE_KEY) {
+    supabaseClient=window.supabase.createClient(window.SELLKARO_SUPABASE_URL,window.SELLKARO_SUPABASE_PUBLISHABLE_KEY);
+  }
+} catch (error) { console.error('Supabase client initialization failed:',error); }
 let products=[];const $=id=>document.getElementById(id);
 function notify(t){const e=$('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2400)}
 function addProduct(){const name=$('pname').value.trim(),price=Number($('price').value);if(!name||price<=0){notify('प्रोडक्ट का नाम और सही कीमत भरें');return}products.push({name,price,emoji:$('emoji').value||'🛍️',desc:$('desc').value});render();$('pname').value='';$('price').value='';$('desc').value='';notify('प्रोडक्ट जोड़ दिया गया')}
