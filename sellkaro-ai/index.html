@@ -54,6 +54,7 @@ if(deleteError){notify('प्रोडक्ट अपडेट में स�
 if(products.length){const rows=products.map((p,i)=>({store_id:storeId,name:p.name,description:p.desc||'',price_paise:Math.round(Number(p.price)*100),is_active:true,sort_order:i}));const {error:insertError}=await supabaseClient.from('products').insert(rows);if(insertError){notify('प्रोडक्ट सेव नहीं हुए: '+insertError.message);return}}
 render();notify('आपका स्टोर और प्रोडक्ट Supabase में सेव हो गए!')}
 function shareStore(){const n=$('phone').value.replace(/\D/g,'');if(!products.length){notify('शेयर करने से पहले प्रोडक्ट जोड़ें');return}const text='मेरी ऑनलाइन दुकान: '+($('shop').value||'हमारी दुकान')+'\n'+products.map(p=>p.name+' — ₹'+p.price).join('\n')+'\nऑर्डर के लिए WhatsApp: '+n+'\n\nPowered by SellKaro AI';if(n.length>=10)window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');else if(navigator.share)navigator.share({title:'मेरा स्टोर',text});else{navigator.clipboard?.writeText(text);notify('स्टोर विवरण कॉपी किया गया')}}
-['shop','about'].forEach(id=>$(id).addEventListener('input',render));\nif(supabaseClient){supabaseClient.auth.onAuthStateChange(()=>refreshAuthStatus());refreshAuthStatus();}
+['shop','about'].forEach(id=>$(id).addEventListener('input',render));
+if(supabaseClient){supabaseClient.auth.onAuthStateChange(()=>refreshAuthStatus());refreshAuthStatus();}
 try{const d=JSON.parse(localStorage.getItem('sellkaro-demo')||'null');if(d){$('shop').value=d.shop||'';$('phone').value=d.phone||'';$('about').value=d.about||'';products=d.products||[];render()}}catch(e){}
 </script></body></html>
