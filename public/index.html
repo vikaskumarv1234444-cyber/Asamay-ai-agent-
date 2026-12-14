@@ -1,33 +1,44 @@
 <!doctype html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <title>ASAMAY AI Agent</title>
-  <style>
-    *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#0b1220;color:#f8fafc;min-height:100vh;display:flex;justify-content:center;padding:18px}
-    main{width:100%;max-width:720px;display:flex;flex-direction:column;min-height:calc(100vh - 36px)}
-    header{padding:18px 4px;border-bottom:1px solid #263247}h1{font-size:25px;margin:0 0 5px}header p{margin:0;color:#a8b5c9}
-    #messages{flex:1;padding:18px 0;display:flex;flex-direction:column;gap:12px}
-    .bubble{padding:13px 15px;border-radius:15px;max-width:90%;white-space:pre-wrap;line-height:1.5}
-    .ai{background:#1c2a40;align-self:flex-start}.user{background:#176b55;align-self:flex-end}
-    form{display:flex;gap:8px;padding-top:12px;border-top:1px solid #263247}
-    textarea{flex:1;resize:vertical;min-height:52px;max-height:140px;border:1px solid #394860;border-radius:12px;background:#111c2e;color:white;padding:13px;font:inherit}
-    button{border:0;border-radius:12px;padding:0 18px;background:#36b37e;color:#07140f;font-weight:700;font-size:15px}
-    button:disabled{opacity:.5}small{color:#8fa0b8;padding:10px 2px}
-  </style>
-</head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101827">
+<title>ASAMAY AI Video Studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1220;color:#f8fafc;font-family:system-ui,sans-serif;padding:18px}
+main{max-width:850px;margin:auto}header{padding:12px 0 20px;border-bottom:1px solid #263247}h1{margin:0 0 6px;font-size:26px}header p,.muted{color:#a8b5c9;margin:0}
+.panel{background:#121e30;border:1px solid #293951;border-radius:16px;padding:18px;margin:18px 0}
+h2{font-size:19px;margin:0 0 14px}.field{display:block;margin:13px 0 6px;color:#cbd5e1}
+input,select{width:100%;padding:12px;border:1px solid #394860;border-radius:10px;background:#0b1525;color:white;font:inherit}
+button,.download{display:inline-block;border:0;border-radius:11px;padding:13px 18px;background:#36b37e;color:#07140f;font-weight:750;font-size:15px;text-decoration:none;cursor:pointer}
+button:disabled{opacity:.55}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.status{margin-top:14px;white-space:pre-wrap;color:#cbd5e1;line-height:1.5}
+#result{display:none;margin-top:16px}small{display:block;color:#91a2ba;margin-top:14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}body{padding:12px}}
+</style></head>
 <body><main>
-  <header><h1>ASAMAY AI Agent</h1><p>आपका AI सहायक — हिंदी में पूछें</p></header>
-  <section id="messages" aria-live="polite"><div class="bubble ai">नमस्ते! मैं ASAMAY AI हूँ। आप मुझसे क्या जानना चाहते हैं?</div></section>
-  <form id="chat"><textarea id="message" placeholder="अपना सवाल लिखें..." required maxlength="4000"></textarea><button id="send" type="submit">भेजें</button></form>
-  <small>सुरक्षित चैट • API key सर्वर पर सुरक्षित रखी जाती है</small>
+<header><h1>ASAMAY AI Video Studio</h1><p>वीडियो अपलोड करें • फॉर्मेट चुनें • एडिटेड MP4 प्राप्त करें</p></header>
+<section class="panel">
+<h2>🎬 अपना वीडियो एडिट करें</h2>
+<form id="editor">
+<label class="field" for="video">वीडियो फ़ाइल (अधिकतम 200 MB)</label><input id="video" name="video" type="file" accept="video/*" required>
+<div class="grid">
+<div><label class="field" for="format">वीडियो फॉर्मेट</label><select id="format" name="format"><option value="vertical">Instagram Reels / Shorts (9:16)</option><option value="square">Square (1:1)</option><option value="landscape">YouTube Landscape (16:9)</option></select></div>
+<div><label class="field" for="start">Start समय (सेकंड)</label><input id="start" name="start" type="number" min="0" step="0.1" value="0"></div>
+</div>
+<label class="field" for="end">End समय (सेकंड) — पूरा वीडियो रखने के लिए खाली छोड़ें</label><input id="end" name="end" type="number" min="0" step="0.1" placeholder="जैसे 30">
+<div style="margin-top:16px"><button id="edit" type="submit">वीडियो एडिट करें</button></div>
+</form>
+<div id="status" class="status" role="status"></div>
+<div id="result"><a id="download" class="download" href="#" download>⬇ एडिटेड MP4 डाउनलोड करें</a><p class="muted" id="details"></p></div>
+<small>इस शुरुआती संस्करण में वीडियो ट्रिमिंग, रीसाइज़िंग और MP4 एक्सपोर्ट उपलब्ध है। मूल वीडियो का अनुपात बदलने पर किनारों से क्रॉप हो सकता है।</small>
+</section>
+<section class="panel"><h2>💬 ASAMAY AI सहायक</h2><p class="muted">रील का हुक, स्क्रिप्ट, कैप्शन और एडिटिंग आइडिया पूछें।</p>
+<form id="chat" style="display:flex;gap:8px;margin-top:12px"><input id="message" placeholder="जैसे: Fashion Reel की स्क्रिप्ट बनाओ" required><button id="send">पूछें</button></form><div id="reply" class="status"></div></section>
 </main>
 <script>
-const form=document.getElementById("chat"),input=document.getElementById("message"),send=document.getElementById("send"),messages=document.getElementById("messages");
-function add(text,kind){const el=document.createElement("div");el.className="bubble "+kind;el.textContent=text;messages.appendChild(el);el.scrollIntoView({behavior:"smooth",block:"end"});}
-form.addEventListener("submit",async e=>{e.preventDefault();const message=input.value.trim();if(!message)return;add(message,"user");input.value="";send.disabled=true;send.textContent="रुकें...";
-try{const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message})});const data=await response.json();if(!response.ok)throw new Error(data.error||"कुछ गड़बड़ हुई।");add(data.reply,"ai");}
-catch(err){add(err.message,"ai");}finally{send.disabled=false;send.textContent="भेजें";input.focus();}});
+const editor=document.getElementById("editor"),edit=document.getElementById("edit"),status=document.getElementById("status"),result=document.getElementById("result");
+editor.addEventListener("submit",async e=>{e.preventDefault();if(!document.getElementById("video").files.length)return;edit.disabled=true;edit.textContent="एडिट हो रहा है...";status.textContent="वीडियो अपलोड और प्रोसेस हो रहा है। कृपया पेज खुला रखें।";result.style.display="none";
+try{const response=await fetch("/api/video/edit",{method:"POST",body:new FormData(editor)});const data=await response.json();if(!response.ok)throw new Error(data.error||"एडिटिंग विफल हुई।");status.textContent=data.message;document.getElementById("download").href=data.downloadUrl;document.getElementById("details").textContent="फॉर्मेट: "+data.format+" • Resolution: "+data.resolution;result.style.display="block";}
+catch(err){status.textContent="त्रुटि: "+err.message;}finally{edit.disabled=false;edit.textContent="वीडियो एडिट करें";}});
+document.getElementById("chat").addEventListener("submit",async e=>{e.preventDefault();const input=document.getElementById("message"),reply=document.getElementById("reply"),send=document.getElementById("send");send.disabled=true;reply.textContent="जवाब तैयार हो रहा है...";
+try{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:input.value})});const d=await r.json();if(!r.ok)throw new Error(d.error);reply.textContent=d.reply;input.value="";}catch(err){reply.textContent="त्रुटि: "+err.message;}finally{send.disabled=false;}});
 </script></body></html>
