@@ -1,0 +1,35 @@
+name: ASAMAY Agent MVP setup check
+on:
+  push:
+    branches:
+      - mvp/task-automation-v1
+  workflow_dispatch:
+jobs:
+  setup-and-smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install project packages
+        run: npm install
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Check server syntax
+        run: node --check agent-server.js
+      - name: Start agent and check health endpoint
+        run: |
+          npm run agent > /tmp/asamay-agent.log 2>&1 &
+          echo $! > /tmp/asamay-agent.pid
+          for i in {1..20}; do
+            if curl --fail http://127.0.0.1:3001/api/agent/health; then
+              kill $(cat /tmp/asamay-agent.pid)
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/asamay-agent.log
+          exit 1
