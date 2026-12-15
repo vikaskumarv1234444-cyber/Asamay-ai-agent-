@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KaamSetu AI — Smart Estimate Builder</title>
+<style>
+:root{--ink:#14213d;--muted:#667085;--brand:#155eef;--line:#e5eaf2;--bg:#f5f7fb;--green:#07865b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+header{background:#101d38;color:white;padding:18px max(18px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:800;font-size:21px;letter-spacing:-.4px}.brand span{color:#8db4ff}.tag{font-size:12px;color:#d3def5}
+main{max-width:1120px;margin:24px auto;padding:0 16px}.hero{margin-bottom:20px}.hero h1{font-size:28px;line-height:1.2;margin:0 0 8px}.hero p{margin:0;color:var(--muted)}
+.layout{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 18px #172b4d08}
+h2{font-size:17px;margin:0 0 14px}.section{border-top:1px solid var(--line);padding-top:15px;margin-top:16px}
+label{display:block;font-size:12px;font-weight:700;color:#475467;margin:0 0 5px}
+input,select,textarea{width:100%;border:1px solid #d7deea;border-radius:9px;padding:10px 11px;font:inherit;background:white;color:var(--ink);min-width:0}
+textarea{min-height:72px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{margin-bottom:11px}
+button{border:0;border-radius:9px;padding:10px 14px;font:700 14px system-ui;cursor:pointer}
+.primary{background:var(--brand);color:white}.secondary{background:#eef3ff;color:#1746a2}.ghost{background:#f2f4f7;color:#344054}.danger{background:#fff0f0;color:#b42318}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.item{display:grid;grid-template-columns:1.6fr .55fr .8fr 36px;gap:7px;margin-bottom:8px;align-items:end}.item input{padding:9px 8px}.item button{padding:9px 0}
+.note{font-size:12px;color:var(--muted);margin-top:7px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.stat{background:#f5f8ff;border-radius:10px;padding:10px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{font-size:17px}
+.preview{position:sticky;top:14px}.paper{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fff;min-height:450px}.paperhead{display:flex;justify-content:space-between;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:14px}.paper h3{margin:0;font-size:21px}.paper p{margin:3px 0;color:var(--muted);font-size:12px}.pill{display:inline-block;background:#eaf2ff;color:#1746a2;border-radius:99px;padding:4px 9px;font-size:11px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}th,td{text-align:left;padding:8px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px}td:last-child,th:last-child{text-align:right}.total{text-align:right;font-size:14px}.total strong{font-size:22px}.scope{white-space:pre-wrap;font-size:13px;color:#344054}.empty{color:#98a2b3;text-align:center;padding:30px 5px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.preview{position:static}.hero h1{font-size:24px}}
+@media print{body{background:white}.no-print,header,.hero,.editor{display:none!important}main{margin:0;padding:0;max-width:none}.layout{display:block}.preview{position:static}.panel{border:0;box-shadow:none;padding:0}.paper{border:0;padding:0}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">KaamSetu <span>AI</span></div><div class="tag">काम का दायरा • अनुमान • ग्राहक प्रस्ताव</div></div><div class="tag">Early MVP · v0.1</div></header>
+<main>
+<section class="hero"><h1>काम का सही अनुमान, मिनटों में।</h1><p>ग्राहक की जरूरत को साफ़ काम के दायरे और पेशेवर कोटेशन में बदलें।</p></section>
+<div class="layout">
+<section class="panel editor">
+<h2>1. ग्राहक और काम की जानकारी</h2>
+<div class="grid2">
+<div class="field"><label>आपका व्यवसाय / कंपनी</label><input id="company" placeholder="जैसे: Apna Services"></div>
+<div class="field"><label>काम का प्रकार</label><select id="service"><option>Solar installation</option><option>Electrical work</option><option>Painting</option><option>Plumbing</option><option>CCTV installation</option><option>Interior work</option><option>Other service</option></select></div>
+<div class="field"><label>ग्राहक का नाम</label><input id="customer" placeholder="ग्राहक का नाम"></div>
+<div class="field"><label>मोबाइल नंबर</label><input id="phone" inputmode="tel" placeholder="मोबाइल नंबर"></div>
+</div>
+<div class="field"><label>काम का पता</label><input id="address" placeholder="शहर / पूरा पता"></div>
+<div class="field"><label>ग्राहक की जरूरत / साइट नोट्स</label><textarea id="need" placeholder="उदाहरण: 3 कमरे में वायरिंग, 12 पॉइंट, पुरानी वायर हटानी है..."></textarea></div>
+<div class="section"><h2>2. काम और लागत की सूची</h2><div class="item" style="font-size:11px;color:#667085"><span>काम / सामग्री</span><span>मात्रा</span><span>रेट (₹)</span><span></span></div><div id="items"></div><button class="secondary" id="add">+ आइटम जोड़ें</button>
+<div class="stats"><div class="stat"><small>कुल मात्रा-आधारित लागत</small><strong id="subtotal">₹0</strong></div><div class="stat"><small>अन्य खर्च (₹)</small><input id="extra" type="number" min="0" value="0"></div><div class="stat"><small>कुल अनुमान</small><strong id="grand">₹0</strong></div></div>
+</div>
+<div class="section"><h2>3. शर्तें और काम का दायरा</h2>
+<div class="field"><label>काम में क्या शामिल है?</label><textarea id="scope" placeholder="सामग्री, इंस्टॉलेशन, टेस्टिंग आदि"></textarea></div>
+<div class="field"><label>क्या शामिल नहीं है?</label><textarea id="exclude" placeholder="जैसे: सिविल कार्य, अतिरिक्त वायरिंग..."></textarea></div>
+<div class="grid2"><div class="field"><label>एडवांस (%)</label><input id="advance" type="number" min="0" max="100" value="40"></div><div class="field"><label>अनुमान वैध (दिन)</label><input id="valid" type="number" min="1" value="7"></div></div>
+</div>
+<div class="actions"><button class="primary" id="generate">प्रस्ताव तैयार करें</button><button class="ghost" id="save">ड्राफ्ट सेव करें</button><button class="ghost" id="reset">रीसेट</button></div>
+<p class="note">MVP नोट: यह शुरुआती कोटेशन-बिल्डर है। लागत और मात्रा आपको जांचकर भरनी होगी। AI आधारित फोटो/वॉइस समझ और स्वचालित लागत सुझाव अगले चरण में जोड़े जाएंगे।</p>
+</section>
+<section class="panel preview">
+<div class="no-print" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h2 style="margin:0">ग्राहक प्रस्ताव का प्रीव्यू</h2><button class="primary" id="print">PDF / प्रिंट</button></div>
+<div class="paper" id="paper">
+<div class="paperhead"><div><h3 id="pcompany">आपकी कंपनी</h3><p>काम का अनुमान एवं प्रस्ताव</p></div><div style="text-align:right"><span class="pill">ESTIMATE</span><p id="pdate"></p></div></div>
+<p><b>ग्राहक:</b> <span id="pcustomer">—</span></p><p><b>मोबाइल:</b> <span id="pphone">—</span></p><p><b>पता:</b> <span id="paddress">—</span></p><p><b>सेवा:</b> <span id="pservice">Solar installation</span></p>
+<table><thead><tr><th>विवरण</th><th>मात्रा</th><th>रेट</th><th>राशि</th></tr></thead><tbody id="pitems"><tr><td colspan="4" class="empty">आइटम जोड़ने पर यहां दिखेंगे</td></tr></tbody></table>
+<div class="total"><p>आइटम कुल: <b id="psub">₹0</b></p><p>अन्य खर्च: <b id="pextra">₹0</b></p><p>कुल अनुमान</p><strong id="ptotal">₹0</strong></div>
+<div class="section"><b>काम का दायरा</b><p class="scope" id="pscope">काम का विवरण यहां दिखेगा।</p></div>
+<div class="section"><b>शामिल नहीं</b><p class="scope" id="pexclude">—</p></div>
+<div class="section"><p><b>भुगतान:</b> <span id="padvance">40</span>% एडवांस, शेष काम पूरा होने पर / आपसी सहमति से।</p><p><b>वैधता:</b> <span id="pvalid">7</span> दिन।</p><p style="margin-top:25px">ग्राहक की स्वीकृति: ____________________</p></div>
+</div>
+</section>
+</div>
+</main><footer>KaamSetu AI · शुरुआती उत्पाद परीक्षण के लिए · सभी दरें और शर्तें ग्राहक से पुष्टि करके ही साझा करें।</footer>
+<script>
+const $=id=>document.getElementById(id);let rows=0;
+const money=n=>'₹'+(Number(n)||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+function addRow(name='',qty=1,rate=0){const id=++rows;const el=document.createElement('div');el.className='item';el.innerHTML='<input aria-label="काम या सामग्री" placeholder="काम / सामग्री" value="'+String(name).replace(/"/g,'&quot;')+'"><input aria-label="मात्रा" type="number" min="0" step="0.01" value="'+qty+'"><input aria-label="रेट" type="number" min="0" step="0.01" value="'+rate+'"><button class="danger" title="हटाएं">×</button>';el.querySelector('button').onclick=()=>{el.remove();update()};el.querySelectorAll('input').forEach(x=>x.addEventListener('input',update));$('items').appendChild(el);update()}
+function getRows(){return [...$('items').children].map(el=>{const a=el.querySelectorAll('input');return {name:a[0].value,qty:Number(a[1].value)||0,rate:Number(a[2].value)||0}}).filter(x=>x.name.trim())}
+function data(){return {company:$('company').value,service:$('service').value,customer:$('customer').value,phone:$('phone').value,address:$('address').value,need:$('need').value,items:getRows(),extra:Number($('extra').value)||0,scope:$('scope').value,exclude:$('exclude').value,advance:$('advance').value,valid:$('valid').value}}
+function update(){const d=data(),sub=d.items.reduce((s,x)=>s+x.qty*x.rate,0),total=sub+d.extra;$('subtotal').textContent=money(sub);$('grand').textContent=money(total);$('pcompany').textContent=d.company||'आपकी कंपनी';$('pcustomer').textContent=d.customer||'—';$('pphone').textContent=d.phone||'—';$('paddress').textContent=d.address||'—';$('pservice').textContent=d.service;$('psub').textContent=money(sub);$('pextra').textContent=money(d.extra);$('ptotal').textContent=money(total);$('pscope').textContent=d.scope||d.need||'काम का विवरण यहां दिखेगा।';$('pexclude').textContent=d.exclude||'—';$('padvance').textContent=d.advance||0;$('pvalid').textContent=d.valid||7;$('pitems').innerHTML=d.items.length?d.items.map(x=>'<tr><td>'+escapeHtml(x.name)+'</td><td>'+x.qty+'</td><td>'+money(x.rate)+'</td><td>'+money(x.qty*x.rate)+'</td></tr>').join(''):'<tr><td colspan="4" class="empty">आइटम जोड़ने पर यहां दिखेंगे</td></tr>'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+['company','service','customer','phone','address','need','extra','scope','exclude','advance','valid'].forEach(id=>$(id).addEventListener('input',update));
+$('add').onclick=()=>addRow();$('generate').onclick=()=>{update();$('paper').scrollIntoView({behavior:'smooth',block:'start'})};$('print').onclick=()=>window.print();
+$('save').onclick=()=>{localStorage.setItem('kaamsetuDraft',JSON.stringify(data()));alert('ड्राफ्ट इसी डिवाइस के ब्राउज़र में सेव हो गया।')};
+$('reset').onclick=()=>{if(!confirm('सभी भरी जानकारी हटाएं?'))return;document.querySelectorAll('.editor input,.editor textarea').forEach(x=>x.value=x.id==='extra'?'0':x.id==='advance'?'40':x.id==='valid'?'7':'');$('service').selectedIndex=0;$('items').innerHTML='';addRow();update()};
+$('pdate').textContent=new Date().toLocaleDateString('hi-IN');try{const saved=JSON.parse(localStorage.getItem('kaamsetuDraft')||'null');if(saved){['company','service','customer','phone','address','need','extra','scope','exclude','advance','valid'].forEach(k=>{if(saved[k]!==undefined)$(k).value=saved[k]});(saved.items||[]).forEach(x=>addRow(x.name,x.qty,x.rate))}}catch(e){}if(!$('items').children.length)addRow('काम / सामग्री',1,0);update();
+</script>
+</body></html>
