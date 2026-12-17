@@ -1,0 +1,38 @@
+name: ASAMAY AI Agent MVP checks
+
+on:
+  push:
+    branches: ["mvp/founder-v1"]
+  pull_request:
+    branches: ["mvp/founder-v1"]
+  workflow_dispatch:
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Check JavaScript syntax
+        run: |
+          node --check agent-server.js
+          node --check server.js
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start agent and check health endpoint
+        run: |
+          AGENT_PORT=3001 node agent-server.js > /tmp/asamay-agent.log 2>&1 &
+          echo $! > /tmp/asamay-agent.pid
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:3001/api/agent/health; then
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/asamay-agent.log
+          exit 1
